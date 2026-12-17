@@ -1,0 +1,518 @@
+@charset "UTF-8";
+
+:root {
+    --nintendo-red: #E60012;
+    --nintendo-red-dark: #C2000F;
+    --bg-color: #F4F4F4;
+    --card-bg: #FFFFFF;
+    --border-color: #E2E2E2;
+    --text-main: #222222;
+    --text-muted: #666666;
+    --input-bg: #F8F8F8;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-full: 9999px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ページ全体の余白をリセット */
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100dvh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 初期非表示にする画面と、裏方のカメラ映像 */
+#screen-camera,
+#screen-result,
+#camera-video {
+    display: none;
+}
+
+/* =========================================
+   ヘッダー / ロゴエリア
+========================================= */
+.logo {
+    background-color: var(--nintendo-red);
+    border-bottom: 3px solid var(--nintendo-red);
+    text-align: center;
+    padding: 16px 16px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.logo img {
+    max-height: 58px;
+    width: auto;
+    margin-bottom: 3px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--card-bg);
+}
+
+/* =========================================
+   1. 入力・設定画面 (#screen-select)
+========================================= */
+#screen-select {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    margin: 0 auto 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 28px 22px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* 左に赤いラインが入った見出し */
+#screen-select p {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--nintendo-red);
+    line-height: 1.3;
+}
+
+/* 感情レベル */
+.radio-wrap {
+    margin-bottom: 24px;
+}
+
+.radio-wrap-item {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.radio-wrap-item input[type="radio"] {
+    display: none;
+}
+
+.radio-wrap-item label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.radio-wrap-item label:hover {
+    border-color: var(--nintendo-red);
+    color: var(--nintendo-red);
+}
+
+.radio-wrap-item input[type="radio"]:checked + label {
+    background-color: var(--nintendo-red);
+    border-color: var(--nintendo-red);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(230, 0, 18, 0.25);
+    transform: translateY(-1px);
+}
+
+/* テキスト入力 ＆ セレクトボックス */
+#memo-input,
+#camera-select,
+#angle-select,
+#quality-select {
+    width: 100%;
+    height: 48px;
+    background-color: var(--input-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    outline: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#memo-input::placeholder {
+    color: #999999;
+}
+
+#memo-input:focus,
+#camera-select:focus,
+#angle-select:focus,
+#quality-select:focus {
+    background-color: #FFFFFF;
+    border-color: var(--nintendo-red);
+}
+
+/* セレクトボックスの矢印カスタマイズ */
+#camera-select,
+#angle-select,
+#quality-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' fill='none' viewBox='0 0 24 24' stroke='%23E60012'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* 「カメラを起動する」ボタン */
+#to-camera-btn {
+    width: 100%;
+    height: 54px;
+    margin-top: 4px;
+    border: none;
+    border-radius: var(--radius-full);
+    background-color: var(--nintendo-red);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--nintendo-red-dark);
+    transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+}
+
+#to-camera-btn:hover {
+    background-color: #F20013;
+}
+
+#to-camera-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--nintendo-red-dark);
+}
+
+/* 「動画一覧」リンク */
+#screen-select a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 22px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+#screen-select a::after {
+    content: "›";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background-color: var(--nintendo-red);
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 1;
+}
+
+#screen-select a:hover {
+    color: var(--nintendo-red);
+}
+
+/* =========================================
+   2. 撮影画面（#screen-camera）：全画面カメラUI
+========================================= */
+#screen-camera {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #111111;
+}
+
+#merge-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* ガイド指示： */
+#guide-text {
+    position: absolute;
+    bottom: calc(108px + env(safe-area-inset-bottom));
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--nintendo-red);
+    color: var(--text-main);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* 撮影ボタン：画面下部の中央に配置 */
+#start-rec-btn {
+    position: absolute;
+    bottom: calc(34px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 32px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border: 3px solid #FFFFFF;
+    border-radius: var(--radius-full);
+    background-color: var(--nintendo-red);
+    color: #FFFFFF;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+#start-rec-btn::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+}
+
+#start-rec-btn:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+/* 撮影中（disabled）状態 */
+#start-rec-btn:disabled {
+    background-color: #555555;
+    border-color: #CCCCCC;
+    opacity: 0.9;
+    cursor: not-allowed;
+}
+
+#start-rec-btn:disabled::before {
+    background-color: var(--nintendo-red);
+    animation: rec-blink 1s infinite;
+}
+
+@keyframes rec-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+/* =========================================
+   3. 結果画面（#screen-result）
+========================================= */
+#screen-result {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    margin: 0 auto 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+#result-video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 60dvh;
+    margin: 0 auto;
+    background: #111111;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+}
+
+/* 「動画を保存する」ボタン */
+#download-link {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius-full);
+    background-color: var(--nintendo-red);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--nintendo-red-dark);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#download-link:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--nintendo-red-dark);
+}
+
+/* 「最初に戻る」ボタン */
+#retry-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: var(--radius-full);
+    background-color: #FFFFFF;
+    color: var(--nintendo-red);
+    border: 2px solid var(--nintendo-red);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#retry-btn:hover {
+    background-color: #FFF0F1;
+}
+
+
+
+/* 追加-------------------------- */
+
+.video-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px 16px;
+    max-width: 1200px; margin: 0 auto; padding: 20px;
+}
+
+.video-grid-card{
+    display: flex; 
+    flex-direction: column;
+    background: #fff; 
+    border-radius: 12px; 
+    overflow: hidden;
+    transition: transform 0.2s;
+    object-fit: contain;
+}
+
+.video-grid-card:hover { 
+    transform: translateY(-4px); 
+}
+
+.video-grid-card video{
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #000;
+    border-radius: 12px;
+}
+
+.video-grid-card p{
+    color: #606060; 
+    font-size: 12px;
+    text-align: center;
+}
+
+.video-grid-card form button {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: var(--radius-full);
+    background-color: #FFFFFF;
+    color: var(--nintendo-red);
+    border: 2px solid var(--nintendo-red);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.video-grid-card form button:hover {
+    background-color: #FFF0F1;
+}
+
+
+/* =========================================
+   TOP画面に戻るボタン (.video-retop)
+========================================= */
+.video-retop {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    margin: 24px auto 40px;
+}
+
+.video-retop a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 50px;
+    border-radius: var(--radius-full);
+    background-color: #FFFFFF;
+    color: var(--nintendo-red);
+    border: 2px solid var(--nintendo-red);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+/* 任天堂サイト風の左向き矢印アイコン（‹） */
+.video-retop a::before {
+    content: "‹";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background-color: var(--nintendo-red);
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    padding-right: 1px;
+}
+
+.video-retop a:hover {
+    background-color: #FFF0F1;
+}
+
+.video-retop a:active {
+    transform: scale(0.98);
+}
